@@ -1,6 +1,6 @@
 from cards import replace_card,draw_card
-from logs import show_draw,show_draw_menu,get_replace_index,show_discard,show_players_hand
-from helpers import add_index,gen_value_cards
+from logs import show_draw,show_draw_menu,get_replace_index,show_discard,show_players_hand,show_wining
+from helpers import add_index,gen_value_cards,check_indexes_nown
 import random
 
 def draw_flow(player,deck,indexes:list):
@@ -11,10 +11,10 @@ def draw_flow(player,deck,indexes:list):
         show_discard(card,player["name"])
     elif choice == "2":
         index = int(get_replace_index())
-        discard = replace_card(player["hand"],card,index)
-        show_discard(discard,player["name"])
+        card = replace_card(player["hand"],card,index)
+        show_discard(card,player["name"])
         add_index(indexes,index)
-        return discard
+    return card
 
 def take_top_discard_flow_player(player,discard,indexes):
     index = int(get_replace_index())
@@ -26,6 +26,8 @@ def take_top_discard_flow_player(player,discard,indexes):
 def calc_comp_choise(computer,discard,indexes):
     values = gen_value_cards(computer["hand"])
     value_card = gen_value_cards([discard])
+    if check_indexes_nown(indexes,computer["hand"]) and sum(values) < 5:
+        return "3"
     draw = False
     take = False
     if value_card > 1:
@@ -68,5 +70,20 @@ def draw_flow_comp(computer,deck,indexes):
     return card
 
 
+def calc_game_result(player_hand,comp_hand):
+    player_values = gen_value_cards(player_hand)
+    comp_values = gen_value_cards(comp_hand)
+    return sum(player_values),sum(comp_values)
 
-    
+def calc_winner(player_name,player_result,comp_result):
+    if player_result < comp_result:
+        return player_name
+    elif player_result > comp_result:
+        return "computer"
+    else:
+        return "draw"
+
+def end_game_flow(player,comp):
+    player_result,comp_result = calc_game_result(player["hand"],comp["hand"])
+    winner = calc_winner(player["name"],player_result,comp_result)
+    show_wining(player,comp,player_result,comp_result,winner)

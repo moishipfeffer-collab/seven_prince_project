@@ -54,3 +54,18 @@ def show_comp_choice(choice):
         print("Computer drew from the deck.")
     else:
         print("Computer takes the discard")
+
+def show_wining(player,computer,player_result,comp_result,winner):
+    print("\n===========================================")
+    print("Final results\n")
+    print(f"{player['name']}:",end="  ")
+    print(" | ".join(player["hand"]),end=" = ")
+    print(f"{player_result} points")
+    print(f"{computer['name']}:",end="  ")
+    print(" | ".join(computer["hand"]),end=" = ")
+    print(f"{comp_result} points\n")
+    if winner != "draw":
+        print(f"\n{winner} wins!")
+    else:
+        print("\ndraw!")
+    print("=============================================")

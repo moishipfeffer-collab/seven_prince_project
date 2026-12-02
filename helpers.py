@@ -27,3 +27,9 @@ def validate_menu_choice(choice,choices:list):
 def add_index(indexes:list,index):
     if index not in indexes:
         indexes.append(index)
+
+def check_indexes_nown(indexes,hand):
+    for i in range(len(hand)):
+        if i not in indexes:
+            return False
+    return True
