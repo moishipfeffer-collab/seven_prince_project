@@ -2,7 +2,7 @@ from logs import show_game_opning,show_players_hand,show_discard,show_game_menu
 from logs import show_comp_choice
 from cards import gen_deck,shufle_deck,deal_cards,get_name,create_hands,draw_card
 from game_details import draw_flow,take_top_discard_flow_player,calc_comp_choise
-from game_details import take_top_discard_flow_comp
+from game_details import take_top_discard_flow_comp,draw_flow_comp
 def run_game():
     show_game_opning()
     deck = gen_deck()
@@ -24,12 +24,14 @@ def run_game():
             elif choice == "2":
                 discard = take_top_discard_flow_player(player,discard,indexes_player)
         else:
+            print("computer hand:", computer["hand"])
             choice = calc_comp_choise(computer,discard,indexes_computer)
             show_comp_choice(choice)
             if choice == "draw":
-                pass
+                draw_flow_comp(computer,deck,indexes_computer)                
             else:
                 discard = take_top_discard_flow_comp(computer,discard,indexes_computer)
+            print("computer hand:", computer["hand"])
         count += 1
         
         

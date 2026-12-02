@@ -29,11 +29,11 @@ def calc_comp_choise(computer,discard,indexes):
     draw = False
     take = False
     if value_card > 1:
-        return "drow"
+        return "draw"
     for i in range(len(values)):
         if i not in indexes:
             return "take"
-        if value_list[i] < value_card:
+        if values[i] >= value_card:
             draw = True
     if draw:
         return "draw"
@@ -46,7 +46,9 @@ def calc_comp_index(hand,card,indexes):
     if value_card < max(values):
         return values.index(max(values))
     not_nown_indexes = [index for index in range(len(values)) if index not in indexes]
-    return random.choice(not_nown_indexes)   
+    if not_nown_indexes:
+        return random.choice(not_nown_indexes)   
+    return None
 
 def take_top_discard_flow_comp(computer,discard,indexes):
     index = calc_comp_index(computer["hand"],discard,indexes)
@@ -54,6 +56,16 @@ def take_top_discard_flow_comp(computer,discard,indexes):
     add_index(indexes,index)
     show_discard(discard,computer["name"])
     return discard
+
+
+def draw_flow_comp(computer,deck,indexes):
+    card = draw_card(deck)
+    index = calc_comp_index(computer["hand"],card,indexes)
+    if index:
+        discard = replace_card(computer["hand"],card,index)
+        add_index(indexes,index)
+        return discard
+    return card
 
 
 
