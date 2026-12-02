@@ -65,7 +65,7 @@ def show_wining(player,computer,player_result,comp_result,winner):
     print(" | ".join(computer["hand"]),end=" = ")
     print(f"{comp_result} points\n")
     if winner != "draw":
-        print(f"\n{winner} wins!")
+        print(f"{winner} wins!")
     else:
-        print("\ndraw!")
+        print("draw!")
     print("=============================================")

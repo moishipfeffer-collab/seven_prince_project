@@ -64,9 +64,9 @@ def draw_flow_comp(computer,deck,indexes):
     card = draw_card(deck)
     index = calc_comp_index(computer["hand"],card,indexes)
     if index:
-        discard = replace_card(computer["hand"],card,index)
+        card = replace_card(computer["hand"],card,index)
         add_index(indexes,index)
-        return discard
+    show_discard(card,computer["name"])
     return card
 
 

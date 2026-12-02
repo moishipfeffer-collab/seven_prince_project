@@ -26,17 +26,13 @@ def run_game():
                 discard = draw_flow(player,deck,indexes_player)
             elif choice == "2":
                 discard = take_top_discard_flow_player(player,discard,indexes_player)
-            elif choice == "3":
-                end_game_flow(player,comp)
         else:
-            print("computer hand:", computer["hand"])
             choice = calc_comp_choise(computer,discard,indexes_computer)
             show_comp_choice(choice)
             if choice == "draw":
                 discard = draw_flow_comp(computer,deck,indexes_computer)                
             else:
                 discard = take_top_discard_flow_comp(computer,discard,indexes_computer)
-            print("computer hand:", computer["hand"])
         if choice == "3":
             end_game_flow(player,computer)
             break
